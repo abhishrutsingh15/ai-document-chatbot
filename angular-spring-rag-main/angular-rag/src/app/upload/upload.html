@@ -1,0 +1,38 @@
+<div class="upload-container">
+    <mat-card class="upload-card">
+        <mat-card-header>
+            <mat-card-title>Upload Document</mat-card-title>
+            <mat-card-subtitle>Supported formats: Text</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="content-area">
+            <div class="file-input-wrapper">
+                <button mat-stroked-button color="primary" (click)="fileInput.click()">
+                    <mat-icon>attach_file</mat-icon>
+                    Choose File
+                </button>
+                <input #fileInput type="file" (change)="onFileSelected($event)" style="display: none">
+
+                @if (selectedFile()) {
+                <div class="selected-file-info">
+                    <mat-icon>description</mat-icon>
+                    <span>{{ selectedFile()?.name }}</span>
+                </div>
+                }
+            </div>
+
+            @if (isUploading()) {
+            <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+            }
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+            <button mat-button color="warn" (click)="selectedFile.set(null)"
+                [disabled]="isUploading() || !selectedFile()">Clear</button>
+            <button mat-raised-button color="primary" (click)="uploadFile()"
+                [disabled]="isUploading() || !selectedFile()">
+                Upload
+            </button>
+        </mat-card-actions>
+    </mat-card>
+</div>

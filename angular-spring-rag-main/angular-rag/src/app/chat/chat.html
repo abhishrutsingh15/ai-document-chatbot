@@ -1,0 +1,36 @@
+<div class="chat-container">
+  <div class="messages-list">
+    @for (msg of messages(); track $index) {
+      <div class="message" [class.user-message]="msg.isUser" [class.bot-message]="!msg.isUser">
+        <div class="message-content">
+          @if (msg.isUser) {
+            {{ msg.text }}
+          } @else {
+            <div [innerHTML]="msg.text"></div>
+          }
+        </div>
+      </div>
+    }
+    
+    @if (isLoading()) {
+      <div class="loading-indicator">
+        <mat-spinner diameter="24"></mat-spinner>
+      </div>
+    }
+  </div>
+
+  <div class="input-area">
+    <mat-form-field appearance="outline" class="chat-input-field">
+      <mat-label>Ask a question about your document...</mat-label>
+      <input matInput 
+             [ngModel]="userInput()" 
+             (ngModelChange)="userInput.set($event)"
+             (keydown)="onKeydown($event)"
+             [disabled]="isLoading()"
+             autocomplete="off">
+      <button mat-icon-button matSuffix (click)="sendMessage()" [disabled]="!userInput() || isLoading()">
+        <mat-icon>send</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+</div>

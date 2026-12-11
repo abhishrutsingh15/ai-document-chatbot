@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-SpringRagApplication<spring-rag>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.loiane.spring_rag.SpringRagApplication",
+            "projectName": "spring-rag",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
